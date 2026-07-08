@@ -1,0 +1,22 @@
+Business Question
+Identify the countries with the largest number of advertised job postings to understand where hiring demand is strongest.
+
+SQL Concepts
+GROUP BY
+COUNT()
+ORDER BY
+Business Insights
+Identifies countries with the strongest hiring demand.
+Highlights major employment markets.
+Helps job seekers focus on high-opportunity locations.
+
+SELECT
+    job_country,
+    COUNT(DISTINCT job_id) AS total_job_postings
+FROM job_postings_fact
+WHERE job_country IS NOT NULL
+GROUP BY job_country
+ORDER BY total_job_postings DESC;
+
+SELECT* from company_dim;
+
